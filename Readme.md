@@ -1,139 +1,134 @@
-📌 Service Management Backend API
+# 🚀 Service Management Backend API
 
-A secure and scalable backend API built with Node.js, Express, MySQL, and JWT Authentication.
-This project implements production-level authentication with refresh token rotation and reuse detection.
+A secure and scalable RESTful backend API built with Node.js, Express, MySQL, and JWT authentication.
 
-🚀 Features
+This project implements production-grade authentication including refresh token rotation and reuse detection.
 
-🔐 JWT Authentication (Access + Refresh Tokens)
+---
 
-♻ Refresh Token Rotation
+## 📌 Features
 
-🚨 Refresh Token Reuse Detection
+- 🔐 JWT Authentication (Access + Refresh Tokens)
+- ♻ Refresh Token Rotation
+- 🚨 Refresh Token Reuse Detection
+- 👥 Role-Based Access Control (Admin/User)
+- 🔒 Protected Routes Middleware
+- 🗄 MySQL Database Integration
+- 📄 Pagination Support
+- 🔑 Secure Logout (Refresh Token Invalidation)
+- 🌍 RESTful API Design
 
-👥 Role-Based Authorization (Admin/User)
+---
 
-🔑 Protected Routes Middleware
+## 🛠 Tech Stack
 
-🗄 MySQL Database Integration
+- **Backend:** Node.js, Express.js  
+- **Database:** MySQL  
+- **Authentication:** JSON Web Tokens (JWT)  
+- **Security:** bcrypt  
+- **Environment Management:** dotenv  
 
-📄 Pagination Support
+---
 
-🔒 Secure Logout (Invalidate refresh token)
+## 📂 Project Structure
 
-🌍 RESTful API Architecture
-
-🛠 Tech Stack
-
-Backend: Node.js, Express.js
-
-Database: MySQL
-
-Authentication: JSON Web Tokens (JWT)
-
-Security: bcrypt, token rotation
-
-Environment Config: dotenv
-
-📂 Project Structure
 service_mgmt/
 │
 ├── controllers/
-│   ├── auth.controller.js
-│   ├── user.controller.js
+│ ├── auth.controller.js
+│ ├── user.controller.js
 │
 ├── middleware/
-│   ├── verifyToken.js
-│   ├── roleMiddleware.js
+│ ├── verifyToken.js
+│ ├── roleMiddleware.js
 │
 ├── routes/
-│   ├── auth.routes.js
-│   ├── user.routes.js
+│ ├── auth.routes.js
+│ ├── user.routes.js
 │
 ├── config/
-│   ├── db.js
+│ ├── db.js
 │
 ├── app.js
 ├── server.js
 └── .env
 
-🔐 Authentication Flow
-1️⃣ Login
 
-Generates Access Token (short-lived)
+---
 
-Generates Refresh Token (long-lived)
+## 🔐 Authentication Flow
 
-Stores refresh token in database
+### 1️⃣ Login
+- Generates short-lived Access Token
+- Generates long-lived Refresh Token
+- Stores refresh token in database
 
-2️⃣ Access Protected Routes
+### 2️⃣ Access Protected Routes
+Client must send:
 
-Requires Authorization: Bearer <access_token>
+Authorization: Bearer <access_token>
 
-3️⃣ Refresh Token Rotation
 
-On refresh request:
+### 3️⃣ Refresh Token Rotation
+- Old refresh token is removed
+- New access + refresh tokens are generated
+- New refresh token is stored in database
 
-Old refresh token is deleted
+### 4️⃣ Refresh Token Reuse Detection
+If a refresh token is reused:
+- All active sessions are invalidated
+- User must login again
+- Prevents token replay attacks
 
-New access + refresh tokens are generated
+### 5️⃣ Logout
+- Deletes refresh token from database
+- Prevents further token refresh
 
-New refresh token stored in DB
+---
 
-4️⃣ Reuse Detection
+## 📡 API Endpoints
 
-If a refresh token is used again after rotation:
+### 🔑 Auth Routes
 
-System detects reuse
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /register | Register new user |
+| POST | /login | Authenticate user |
+| POST | /refresh-token | Rotate refresh token |
+| POST | /logout | Logout user |
 
-All user sessions are invalidated
+---
 
-User must login again
+### 👤 User Routes (Protected)
 
-5️⃣ Logout
+| Method | Endpoint | Role |
+|--------|----------|------|
+| GET | /admin/dashboard | Admin |
+| GET | /users | Admin |
+| GET | /profile | User |
 
-Deletes refresh token from database
+---
 
-Prevents future token refresh
+## 🗄 Database Schema
 
-📡 API Endpoints
-🔑 Auth Routes
-Method	Endpoint	Description
-POST	/register	Register new user
-POST	/login	Login user
-POST	/refresh-token	Rotate refresh token
-POST	/logout	Logout user
-👤 User Routes (Protected)
-Method	Endpoint	Role Required
-GET	/admin/dashboard	Admin
-GET	/users	Admin
-GET	/profile	User
-🗄 Database Tables
-users
+### users
+- id
+- name
+- email
+- password
+- role
 
-id
+### refresh_tokens
+- id
+- user_id
+- token
+- created_at
 
-name
+---
 
-email
+## ⚙️ Environment Variables
 
-password
-
-role
-
-refresh_tokens
-
-id
-
-user_id
-
-token
-
-created_at
-
-⚙️ Environment Variables
-
-Create a .env file:
+Create a `.env` file in the root directory:
 
 PORT=3000
 SECRET_KEY=your_access_secret
@@ -143,44 +138,46 @@ DB_USER=root
 DB_PASSWORD=yourpassword
 DB_NAME=service_db
 
-▶️ Installation & Setup
+
+---
+
+## ▶️ Installation & Setup
+
+```bash
 git clone https://github.com/yourusername/service_mgmt.git
 cd service_mgmt
 npm install
 npm start
-
-
 Server runs on:
 
 http://localhost:3000
-
-🔐 Security Highlights
-
+🔒 Security Highlights
 Passwords hashed using bcrypt
 
-Access tokens short expiry
+Short-lived access tokens
 
 Refresh token rotation implemented
 
-Reuse detection to prevent token replay attacks
+Refresh token reuse detection
 
-Role-based route protection
+Role-based authorization
 
-🎯 Future Improvements
+Secure logout mechanism
 
-HttpOnly Cookie-based Authentication
+🚀 Future Improvements
+HttpOnly Cookie-based authentication
 
-Email Verification
+Email verification
 
-Forgot Password Flow
+Forgot password flow
 
-Rate Limiting
+Rate limiting
 
-Docker Deployment
+Docker deployment
 
-Redis Integration
+Redis caching
+
 
 👨‍💻 Author
-
 Gurunand Mourya
 Backend Developer
